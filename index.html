@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==================== Page Head & Fonts ==================== -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Club Check-In / Check-Out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://script.googleusercontent.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <!-- Theme Toggle Button -->
+        <button type="button" id="theme-toggle" aria-label="Toggle theme">
+            <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 1v2" />
+                <path d="M12 21v2" />
+                <path d="M4.22 4.22l1.42 1.42" />
+                <path d="M18.36 18.36l1.42 1.42" />
+                <path d="M1 12h2" />
+                <path d="M21 12h2" />
+                <path d="M4.22 19.78l1.42-1.42" />
+                <path d="M18.36 5.64l1.42-1.42" />
+            </svg>
+        </button>
+
+        <!-- ==================== 1. Loading / Auto-Scan Section ==================== -->
+        <section id="loading-section">
+            <div id="infos-loading" class="infos">
+                <div id="infos-title-loading">
+                    <div class="loading-circle">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="5" height="5" rx="1" />
+                            <rect x="16" y="3" width="5" height="5" rx="1" />
+                            <rect x="3" y="16" width="5" height="5" rx="1" />
+                            <path d="M12 3v2" />
+                            <path d="M3 12h4.5" />
+                            <path d="M12 8v4h3" />
+                            <path d="M20.5 12h.01" />
+                            <path d="M12 21v-5h2" />
+                            <path d="M17.5 16h3.5" />
+                            <path d="M16 21h5" />
+                        </svg>
+                    </div>
+                    <div class="title-text">
+                        <h1>Checking your device...</h1>
+                        <p id="loading-text">Checking room status &amp; <span id="loading-action-word">attendance</span>...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. First-Time Setup & Registration Section ==================== -->
+        <section id="infosbox" hidden>
+            <div id="infos-registration" class="infos">
+                <!-- Title & Icon -->
+                <div id="infos-title">
+                    <div class="icon-box">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="10" cy="8.5" r="3.5" />
+                            <path d="M4.5 19.5a5.5 5.5 0 0 1 11 0Z" />
+                            <path d="M19.5 10v5" />
+                            <path d="M17 12.5h5" />
+                        </svg>
+                    </div>
+                    <div class="title-text">
+                        <h1>First-Time Setup</h1>
+                        <p>One-time registration with email verification</p>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name :</label>
+                        <input type="text" id="full-name" name="fullName" placeholder="Enter your full name"
+                            autocomplete="name" minlength="3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email"
+                            autocomplete="email" autocapitalize="none" spellcheck="false" required>
+                    </div>
+
+                    <!-- Role Selection Cards -->
+                    <div id="roles" class="role-group">
+                        <p class="field-label">Role :</p>
+                        <div class="role-grid">
+                            <label class="role-card" id="role-leader-card">
+                                <div class="role-info">
+                                    <strong>Leader</strong>
+                                    <span>Main Responsible</span>
+                                </div>
+                                <input type="radio" name="role" value="Leader" required>
+                            </label>
+
+                            <label class="role-card" id="role-coleader-card">
+                                <div class="role-info">
+                                    <strong>Co-Leader</strong>
+                                    <span>Deputy Leader</span>
+                                </div>
+                                <input type="radio" name="role" value="Co-Leader">
+                            </label>
+
+                            <label class="role-card" id="role-member-card">
+                                <div class="role-info">
+                                    <strong>Member</strong>
+                                    <span>Club Member</span>
+                                </div>
+                                <input type="radio" name="role" value="Member">
+                            </label>
+
+                            <label class="role-card" id="role-other-card">
+                                <div class="role-info">
+                                    <strong>Other</strong>
+                                    <span>Teachers / Guests</span>
+                                </div>
+                                <input type="radio" name="role" value="Other">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Admin PIN (hidden by default) -->
+                    <div id="admin-pin-group" class="form-group" hidden>
+                        <label for="admin-pin">Admin PIN</label>
+                        <input type="password" id="admin-pin" name="adminPin" placeholder="Enter Admin PIN">
+                    </div>
+
+                    <p id="form-error" class="error-message" hidden></p>
+
+                    <button class="vbutton" type="submit">Send Verification Code</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 3. Email OTP Verification Section ==================== -->
+        <section id="otp-section" hidden>
+            <div id="otp-box" class="infos">
+                <!-- Mail Icon -->
+                <div class="otp-circle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                </div>
+
+                <!-- OTP Content & Form -->
+                <div id="otp-text">
+                    <h2>Verify Your Email</h2>
+                    <p>Enter the 6-digit code sent to your email.</p>
+
+                    <form id="otp-form">
+                        <!-- 6-Digit Code Inputs -->
+                        <div class="otp-inputs" id="otp-inputs">
+                            <input type="text" class="otp-digit" inputmode="numeric" autocomplete="one-time-code"
+                                maxlength="6" aria-label="Digit 1" required>
+                            <input type="text" class="otp-digit" inputmode="numeric" maxlength="1" pattern="[0-9]"
+                                aria-label="Digit 2" required>
+                            <input type="text" class="otp-digit" inputmode="numeric" maxlength="1" pattern="[0-9]"
+                                aria-label="Digit 3" required>
+                            <input type="text" class="otp-digit" inputmode="numeric" maxlength="1" pattern="[0-9]"
+                                aria-label="Digit 4" required>
+                            <input type="text" class="otp-digit" inputmode="numeric" maxlength="1" pattern="[0-9]"
+                                aria-label="Digit 5" required>
+                            <input type="text" class="otp-digit" inputmode="numeric" maxlength="1" pattern="[0-9]"
+                                aria-label="Digit 6" required>
+                        </div>
+
+                        <!-- Timer & Resend Row -->
+                        <div class="otp-meta">
+                            <span class="otp-timer-badge">Expires in <strong id="otp-timer">10:00</strong></span>
+                            <button type="button" id="resend-otp-btn" class="rbutton">Resend Code</button>
+                        </div>
+
+                        <p id="otp-error" class="error-message" hidden></p>
+
+                        <button type="submit" class="vbutton">
+                            Verify &amp; <span id="otp-action-word">Continue</span>
+                        </button>
+
+                        <button type="button" id="back-to-register-btn" class="back-link-btn">
+                            &larr; Change email or role
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. Check-In / Check-Out Result Section ==================== -->
+        <section id="result-section" hidden>
+            <div id="result-box" class="infos">
+                <!-- 1. Status Icon & Check-In/Out Sentence -->
+                <div class="result-top">
+                    <div id="result-status-circle" class="status-circle">
+                        <svg id="result-status-icon" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+
+                    <div class="result-header">
+                        <h2 id="result-title"><span id="result-action-word">Check-In</span> Confirmed</h2>
+                        <p id="result-message">Your entry time has been recorded</p>
+                    </div>
+                </div>
+
+                <!-- 2. Table of Information -->
+                <div class="details-card">
+                    <div class="detail-row">
+                        <span class="detail-label">User &amp; Live Role</span>
+                        <div class="detail-value">
+                            <strong id="result-user">&mdash;</strong>
+                            <span id="result-role" class="role-badge">&mdash;</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Timestamp</span>
+                        <strong id="result-time" class="detail-value">&mdash;</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Current Responsible Person</span>
+                        <strong id="responsible-info" class="detail-value">&mdash;</strong>
+                    </div>
+                </div>
+
+                <button type="button" id="result-action-btn" class="stay-button" hidden>
+                    Check Out
+                </button>
+
+                <button type="button" id="view-status-btn" class="back-link-btn">
+                    View Live Room Status &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 5. Close Room Confirmation Section ==================== -->
+        <section id="close-room-section" hidden>
+            <!-- Warning Icon -->
+            <div id="close-room-warning" class="infos">
+                <div class="warning-circle">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                        <path d="M12 9v4" />
+                        <path d="M12 17h.01" />
+                    </svg>
+                </div>
+
+                <!-- Warning Message -->
+                <div class="close-header">
+                    <h2>Close Room Confirmation</h2>
+                    <p>
+                        As the active responsible <strong id="close-role" class="key-word">Leader</strong>, you must be the last to
+                        leave.
+                        <strong id="remaining-count" class="key-word">3 people</strong> are still checked in.
+                    </p>
+                </div>
+
+                <!-- Remaining People Card -->
+                <div class="remaining-card">
+                    <span class="remaining-label">Currently Inside</span>
+                    <span id="remaining-names" class="remaining-names">&mdash;</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="close-actions">
+                    <button type="button" id="confirm-close-btn" class="vbutton">
+                        Close Room &amp; Check Out Everyone (<span id="confirm-close-count">3</span>)
+                    </button>
+                    <button type="button" id="cancel-close-btn" class="stay-button">
+                        Cancel &amp; Stay Checked In
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== 6. Live Club Room Status Section ==================== -->
+        <section id="room-status-section" hidden>
+            <div id="room-status-box" class="infos">
+                <!-- Room Open/Closed Banner -->
+                <div class="status-hero-card">
+                    <div id="room-badge" class="status-badge is-open">
+                        <span class="status-dot"></span>
+                        <span id="room-badge-text">OPEN</span>
+                    </div>
+                    <h2 id="room-status-heading">Club Room is Open</h2>
+                </div>
+
+                <!-- Occupancy & Responsible Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Occupancy</span>
+                        <strong id="occupancy-count" class="stat-value">&mdash;</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Responsible Now</span>
+                        <div class="stat-value-row">
+                            <strong id="live-responsible-name" class="stat-value">&mdash;</strong>
+                            <span id="live-responsible-role" class="role-badge" hidden>&mdash;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Activity Feed -->
+                <div class="activity-section">
+                    <h3 class="activity-title">TODAY'S ACTIVITY</h3>
+                    <ul id="activity-list" class="activity-list"></ul>
+                </div>
+
+                <!-- Quick Check-In / Check-Out Action -->
+                <button type="button" id="status-scan-btn" class="vbutton" hidden>
+                    Check Out
+                </button>
+
+                <!-- Footer & Refresh -->
+                <div class="status-footer">
+                    <span id="last-updated" class="last-updated">Updated: Just now</span>
+                    <button type="button" id="refresh-status-btn" class="refresh-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                            <path d="M21 3v5h-5" />
+                            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                            <path d="M8 16H3v5" />
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== App Logic Script ==================== -->
+    <script src="app.js"></script>
+</body>
+
+</html>
